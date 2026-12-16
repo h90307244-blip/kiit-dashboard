@@ -1,24 +1,15 @@
 # dependencies
 /node_modules
-/.pnp
-.pnp.*
 
 # next.js
 /.next/
 /out/
 next-env.d.ts
 
-# production
-/build
-
 # local env
 .env
 .env.local
 .env.*.local
-!.env.example
-
-# local contact inbox (JSON fallback)
-/data/contact-submissions.json
 
 # logs & OS files
 *.log
@@ -31,11 +22,3 @@ Thumbs.db
 
 # vercel
 .vercel
-
-# prisma
-/prisma/migrations/dev.db*
-
-# unrelated local projects
-/hb-build-lab/
-/music_wave/
-/wedding-biodata/

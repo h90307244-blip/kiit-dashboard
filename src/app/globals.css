@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #0b0d10;
+  --color-ink: #0e1116;
+  --color-surface: #12161c;
+  --color-surface-raised: #171c24;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.15);
+  --color-fg: #e8ecf1;
+  --color-muted: #9aa4b2;
+  --color-dim: #707b8d;
+  --color-accent: #10b981;
+  --color-accent-bright: #34d399;
+  --color-accent-soft: rgba(16, 185, 129, 0.12);
+  --color-danger: #fb7185;
+  --color-warn: #fbbf24;
+
+  --radius-bento: 1.125rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    background-image:
+      radial-gradient(1000px 560px at 10% -12%, rgba(16, 185, 129, 0.075), transparent 62%),
+      radial-gradient(800px 420px at 92% 0%, rgba(255, 255, 255, 0.025), transparent 60%);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(16, 185, 129, 0.3);
+    color: #f4fffb;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(52, 211, 153, 0.85);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-fg);
+    -webkit-box-shadow: 0 0 0 1000px #0e1116 inset;
+    caret-color: var(--color-fg);
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a313c;
+    border: 2px solid var(--color-obsidian);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4453;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .bento {
+    position: relative;
+    border-radius: var(--radius-bento);
+    border: 1px solid var(--color-line);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 34%),
+      var(--color-surface);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.035),
+      0 30px 70px -48px rgba(0, 0, 0, 0.95);
+  }
+
+  .bento-hover {
+    transition:
+      border-color 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .bento-hover:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+    background-size: 62px 62px;
+  }
+
+  .bg-grid-fade {
+    mask-image: radial-gradient(ellipse 78% 64% at 50% 0%, black 18%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 78% 64% at 50% 0%, black 18%, transparent 78%);
+  }
+
+  .hairline {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-obsidian/60 px-4 py-3 text-sm text-fg placeholder:text-dim;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .field-input:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .field-input:focus {
+    border-color: rgba(16, 185, 129, 0.55);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  }
+
+  .field-input[aria-invalid="true"] {
+    border-color: rgba(251, 113, 133, 0.55);
+  }
+
+  .field-input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.1);
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    transform: translateY(-160%);
+    border-radius: 0.6rem;
+    background: var(--color-accent);
+    color: #04130d;
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: transform 160ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(100deg, #f3fff9 0%, #6ee7b7 45%, #10b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .shadow-glow {
+    box-shadow:
+      0 0 0 1px rgba(16, 185, 129, 0.16),
+      0 18px 60px -24px rgba(16, 185, 129, 0.35);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* KIIT Dashboard theme tokens                                                */
+/* Scoped to .kiit-dashboard so the existing portfolio styles are unaffected.  */
+/* -------------------------------------------------------------------------- */
+.kiit-dashboard {
+  --dash-bg: #F6F6F6;
+  --dash-surface: #FFFFFF;
+  --dash-surface-alt: #FAFAFA;
+  --dash-sidebar: #111111;
+  --dash-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --dash-sidebar-active: rgba(255, 255, 255, 0.14);
+  --dash-text: #111111;
+  --dash-text-muted: #5C5C5C;
+  --dash-text-soft: #7A7A7A;
+  --dash-border: #E2E2E2;
+  --dash-border-strong: #CFCFCF;
+  --dash-blue: #111111;
+  --dash-blue-soft: rgba(17, 17, 17, 0.06);
+  --dash-green: #16A36A;
+  --dash-green-soft: rgba(22, 163, 106, 0.1);
+  --dash-orange: #6A6A6A;
+  --dash-orange-soft: rgba(17, 17, 17, 0.05);
+  --dash-red: #3D3D3D;
+  --dash-red-soft: rgba(17, 17, 17, 0.06);
+  --dash-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.04);
+  --dash-radius: 14px;
+  --dash-chart-1: #111111;
+  --dash-chart-2: #666666;
+  --dash-chart-3: #B8B8B8;
+  --dash-chart-grid: #E7E7E7;
+  --dash-heat-0: #ECECEC;
+  --dash-heat-1: #D2D2D2;
+  --dash-heat-2: #A8A8A8;
+  --dash-heat-3: #34B77A;
+  --dash-heat-4: #168A58;
+  color-scheme: light;
+  background: var(--dash-bg);
+  color: var(--dash-text);
+}
+
+.kiit-dashboard[data-theme="dark"] {
+  --dash-bg: #0A0A0A;
+  --dash-surface: #141414;
+  --dash-surface-alt: #1B1B1B;
+  --dash-sidebar: #050505;
+  --dash-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --dash-sidebar-active: rgba(255, 255, 255, 0.13);
+  --dash-text: #F5F5F5;
+  --dash-text-muted: #B8B8B8;
+  --dash-text-soft: #8D8D8D;
+  --dash-border: #2A2A2A;
+  --dash-border-strong: #3E3E3E;
+  --dash-blue: #F5F5F5;
+  --dash-blue-soft: rgba(255, 255, 255, 0.08);
+  --dash-green: #34C88A;
+  --dash-green-soft: rgba(52, 200, 138, 0.14);
+  --dash-orange: #AFAFAF;
+  --dash-orange-soft: rgba(255, 255, 255, 0.06);
+  --dash-red: #D0D0D0;
+  --dash-red-soft: rgba(255, 255, 255, 0.08);
+  --dash-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.28);
+  --dash-chart-1: #F5F5F5;
+  --dash-chart-2: #AFAFAF;
+  --dash-chart-3: #666666;
+  --dash-chart-grid: #2F2F2F;
+  --dash-heat-0: #1E1E1E;
+  --dash-heat-1: #3A3A3A;
+  --dash-heat-2: #6A6A6A;
+  --dash-heat-3: #2E8F63;
+  --dash-heat-4: #34C88A;
+  color-scheme: dark;
+  background: var(--dash-bg);
+  color: var(--dash-text);
+}
+
+.kiit-dashboard .dash-card {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius);
+  box-shadow: var(--dash-shadow);
+}
+
+.kiit-dashboard .dash-focus:focus-visible {
+  outline: 2px solid var(--dash-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

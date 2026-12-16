@@ -1,0 +1,206 @@
+[
+  {
+    "id": "prj_placementos",
+    "slug": "placementos",
+    "title": "PlacementOS",
+    "category": "industry",
+    "year": "2026",
+    "role": "Full-stack engineer · 6-person team",
+    "tagline": "Placement operations and interview prep, in one auditable workflow.",
+    "problem": "The campus placement cell ran 60+ drives a year across spreadsheets, email threads and WhatsApp groups. Eligibility rules were re-derived by hand for every company, deadlines slipped, and students had no single source of truth for where they stood.",
+    "architecture": "Next.js App Router for the student and coordinator surfaces, PostgreSQL + Prisma as the system of record, and a Redis-backed worker for eligibility recomputation and email fan-out. A versioned rules engine keeps every rejection explainable and auditable.",
+    "stack": ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Redis", "Docker"],
+    "repoUrl": "https://github.com/aarav-sharma/placementos",
+    "demoUrl": "https://placementos.vercel.app",
+    "demoLabel": "Live demo",
+    "featured": true,
+    "order": 1,
+    "glyph": "flow",
+    "metrics": [
+      { "label": "Students", "value": "1.2k" },
+      { "label": "p95 read", "value": "42 ms" },
+      { "label": "Drives / yr", "value": "60+" }
+    ],
+    "highlights": [
+      "Eligibility criteria are versioned data, not hard-coded conditionals — every outcome is reproducible.",
+      "Transactional outbox keeps email delivery consistent with database commits.",
+      "Idempotent CSV import with row-level error reporting for placement-cell exports.",
+      "Role-scoped APIs for students, coordinators and recruiters, enforced at the service layer."
+    ],
+    "designNotes": {
+      "overview": "A placement drive is modelled as a state machine: draft → published → applications open → shortlist → offer. Every transition writes an immutable event, so a coordinator can answer “why was this student rejected?” months later without reconstructing spreadsheet history.",
+      "decisions": [
+        {
+          "title": "Eligibility as versioned data",
+          "detail": "Rules (CGPA, backlogs, branch, graduation year) are stored as a JSON predicate tree and evaluated by a single tested engine. Editing a rule creates a new version; past decisions keep pointing at the version that produced them."
+        },
+        {
+          "title": "Outbox instead of dual writes",
+          "detail": "Notifications are written to an outbox table in the same transaction as the status change. A worker drains the outbox and retries with backoff, so a failed email can never leave the database and inbox disagreeing."
+        },
+        {
+          "title": "Cursor pagination at the edges",
+          "detail": "Application lists use keyset pagination on (drive_id, created_at, id). It stays stable while coordinators process thousands of rows and avoids the deep-offset scans that made the first prototype slow."
+        }
+      ],
+      "challenges": [
+        "Bulk eligibility for 1,200 students had to finish inside a 10-second coordinator SLA. Recomputation moved to a worker with chunked transactions and a progress channel.",
+        "Role checks were leaking into route handlers. They now live in one policy module with table-driven tests, which removed a class of cross-role data leaks."
+      ],
+      "tradeoffs": "Redis and a worker process are more machinery than a single campus needs. For this workload the tradeoff pays for itself: the request path stays under 50 ms and retries become independent of database transactions."
+    }
+  },
+  {
+    "id": "prj_splitledger",
+    "slug": "splitledger",
+    "title": "SplitLedger",
+    "category": "industry",
+    "year": "2025",
+    "role": "Backend & product engineer",
+    "tagline": "A double-entry ledger for shared expenses that never loses a cent.",
+    "problem": "Most expense-splitting apps mutate a single balance column. Every rounding bug becomes a support ticket, and a partial failure can silently lose money. I wanted a ledger where the books always balance — even when requests are retried.",
+    "architecture": "FastAPI writes every transaction as balanced debit and credit entries in a serializable PostgreSQL transaction. Redis-backed idempotency keys make client retries safe. The Next.js client derives all balances from the journal instead of storing them.",
+    "stack": ["Python", "FastAPI", "PostgreSQL", "Redis", "Stripe", "Docker"],
+    "repoUrl": "https://github.com/aarav-sharma/splitledger",
+    "demoUrl": "https://splitledger.vercel.app",
+    "demoLabel": "Live demo",
+    "featured": false,
+    "order": 2,
+    "glyph": "ledger",
+    "metrics": [
+      { "label": "Ledger rows", "value": "10k+" },
+      { "label": "Property tests", "value": "100%" },
+      { "label": "Lost updates", "value": "0" }
+    ],
+    "highlights": [
+      "Every transaction is a set of balanced debits and credits — balances are derived, never mutated.",
+      "Idempotency keys and serializable isolation protect against duplicate charges.",
+      "Hypothesis property tests assert the sum of all ledger entries is always zero.",
+      "Stripe test-mode settlement flow with webhook signature verification."
+    ],
+    "designNotes": {
+      "overview": "SplitLedger treats money the way an accountant would. A payment is not a row update; it is an append-only journal of debits and credits. Group balances are materialised views over that journal, which makes corrections explicit and audit-friendly.",
+      "decisions": [
+        {
+          "title": "Append-only journal",
+          "detail": "Entries are never updated or deleted. Corrections are compensating entries, preserving a complete history. Rebuilding a balance is a deterministic fold over one group's journal."
+        },
+        {
+          "title": "Idempotency at the boundary",
+          "detail": "Every mutating request requires a client-generated key. The key and response hash are stored in Redis with a TTL; a retry returns the original response instead of charging twice."
+        },
+        {
+          "title": "Serializable + retry",
+          "detail": "Postgres serializable isolation catches write skew between concurrent splits. A bounded retry wrapper re-runs the transaction on serialization failures and surfaces the conflict after three attempts."
+        }
+      ],
+      "challenges": [
+        "Floating-point arithmetic caused one-cent drift in early prototypes. All amounts moved to integer minor units with an explicit currency scale.",
+        "Webhook delivery is at-least-once. Settlement handlers are idempotent on the Stripe event ID and reconcile against the journal rather than trusting the payload."
+      ],
+      "tradeoffs": "Deriving balances costs a read-side join, but it removes an entire class of write-side consistency bugs. At this scale the query stays under 20 ms with a composite index."
+    }
+  },
+  {
+    "id": "prj_xv6-scheduler",
+    "slug": "xv6-priority-scheduler",
+    "title": "Priority Aging Scheduler",
+    "category": "college",
+    "year": "2025",
+    "role": "Systems lab · solo",
+    "tagline": "A preemptive RISC-V scheduler that keeps interactive tasks responsive under load.",
+    "problem": "xv6's round-robin scheduler is fair on paper but brutal on interactive workloads: one CPU-bound process can push shell latency into the seconds. The lab brief asked for a fairer policy without sacrificing throughput.",
+    "architecture": "A multi-level feedback queue with three priority levels and aging, implemented inside xv6-riscv and run on QEMU. Per-process wait accounting feeds a new schedstat syscall; a Python harness drives controlled workloads and compares wait, turnaround and CPU utilisation.",
+    "stack": ["C", "RISC-V", "xv6", "QEMU", "GDB"],
+    "repoUrl": "https://github.com/aarav-sharma/xv6-priority-scheduler",
+    "demoUrl": "https://github.com/aarav-sharma/xv6-priority-scheduler#results",
+    "demoLabel": "Benchmarks & write-up",
+    "featured": false,
+    "order": 3,
+    "glyph": "kernel",
+    "metrics": [
+      { "label": "p95 wait", "value": "−31%" },
+      { "label": "Context switches", "value": "10k" },
+      { "label": "Kernel panics", "value": "0" }
+    ],
+    "highlights": [
+      "Three-level MLFQ with periodic priority boosting to prevent starvation.",
+      "Lock-protected run queues with per-CPU state and no changes to the trap fast path.",
+      "A reproducible benchmark harness with CPU-bound, I/O-bound and mixed workloads.",
+      "New syscall exposes per-process wait time for verification, not just screenshots."
+    ],
+    "designNotes": {
+      "overview": "The scheduler demotes CPU-bound processes after their quantum and promotes processes that sleep, while an aging pass slowly lifts long-waiting tasks. This preserves the responsiveness of I/O-heavy work without letting background compute starve.",
+      "decisions": [
+        {
+          "title": "Boost instead of static priority",
+          "detail": "Every 500 ticks, all runnable processes return to the top queue. This bounds worst-case wait time and makes the policy robust against a malicious CPU hog."
+        },
+        {
+          "title": "Measure inside the kernel",
+          "detail": "Wait time is sampled at enqueue and dequeue under the run-queue lock. The harness reads it through schedstat, so results are not inferred from wall-clock guesses."
+        },
+        {
+          "title": "Keep the fast path small",
+          "detail": "The timer interrupt only updates quantum counters and sets a reschedule flag when needed. All queue manipulation happens in the scheduler with interrupts disabled."
+        }
+      ],
+      "challenges": [
+        "The first implementation held the run-queue lock while switching page tables, which produced a reproducible deadlock under heavy fork/exit churn. The switch path was restructured and verified with 10,000 iterations.",
+        "QEMU timing jitter made naive measurements noisy. Each workload runs three times and reports the median alongside p95."
+      ],
+      "tradeoffs": "Aging adds a periodic O(n) scan over runnable processes. With the process counts xv6 supports this is negligible, and the bounded wait-time guarantee is worth the small bookkeeping cost."
+    }
+  },
+  {
+    "id": "prj_raftkv",
+    "slug": "raftkv",
+    "title": "RaftKV",
+    "category": "college",
+    "year": "2025",
+    "role": "Distributed systems capstone",
+    "tagline": "A fault-tolerant key-value store built from the Raft paper, not a library.",
+    "problem": "Consensus libraries hide the interesting failure modes. I implemented Raft myself to understand what actually happens when a leader dies mid-append, a follower lags, or the network splits during an election.",
+    "architecture": "A three-node Go service with leader election, log replication, write-ahead persistence and snapshot-based compaction. A chaos harness partitions nodes with tc netem while Prometheus exports term, commit index and append latency.",
+    "stack": ["Go", "gRPC", "Raft", "Docker", "Prometheus"],
+    "repoUrl": "https://github.com/aarav-sharma/raftkv",
+    "demoUrl": "https://github.com/aarav-sharma/raftkv#design",
+    "demoLabel": "Design notes",
+    "featured": false,
+    "order": 4,
+    "glyph": "raft",
+    "metrics": [
+      { "label": "Leader failover", "value": "<400 ms" },
+      { "label": "Reads", "value": "Linearizable" },
+      { "label": "Throughput", "value": "2k ops/s" }
+    ],
+    "highlights": [
+      "Leader election, log replication and commit rules implemented from the extended Raft paper.",
+      "WAL and snapshots allow restart and log truncation without losing committed entries.",
+      "Linearizable reads through leader leases with an explicit safety argument.",
+      "Chaos tests cover partitions, dropped messages and abrupt process kills."
+    ],
+    "designNotes": {
+      "overview": "RaftKV is a teaching-grade but failure-honest implementation: a client-facing gRPC API, a Raft core with persistent state, and a deterministic test harness that can partition any link at any time.",
+      "decisions": [
+        {
+          "title": "Persist before reply",
+          "detail": "A node fsyncs term, votedFor and new log entries before acknowledging an RPC. This is slower than buffering, but it is the only way the election-safety argument holds across crashes."
+        },
+        {
+          "title": "Snapshot by index, not time",
+          "detail": "Compaction triggers after a configurable number of applied entries and records lastIncludedIndex and term. Followers behind the snapshot receive InstallSnapshot instead of an unbounded log replay."
+        },
+        {
+          "title": "Deterministic chaos",
+          "detail": "The harness injects delays and partitions through a seedable network shim, so every failing run can be replayed. Tests assert safety (no committed entry is lost) before asserting liveness."
+        }
+      ],
+      "challenges": [
+        "An off-by-one in commit index advancement caused a follower to acknowledge an entry it had not persisted. A model-based test that compares each replica's log against the leader caught it.",
+        "Snapshot installation initially raced with normal appends. Applying snapshots through the same single-threaded apply loop removed the race."
+      ],
+      "tradeoffs": "The implementation prioritises clarity over throughput: one goroutine owns log mutation and fsyncs every entry. Batching would improve write throughput but makes the Raft invariants harder to audit."
+    }
+  }
+]

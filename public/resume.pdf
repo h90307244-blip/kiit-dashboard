@@ -1,0 +1,69 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 3696 >>
+stream
+BT 0.06 0.07 0.09 rg /F1 24 Tf 54 738 Td (AARAV SHARMA) Tj ET
+BT 0.35 0.38 0.43 rg /F2 9 Tf 54 718 Td (B.Tech Computer Science & Engineering  |  Class of 2027  |  National Institute of Technology) Tj ET
+BT 0.35 0.38 0.43 rg /F2 8.2 Tf 54 704 Td (aarav.sharma@example.com  ·  github.com/aarav-sharma  ·  linkedin.com/in/aarav-sharma  ·  Bengaluru, India) Tj ET
+BT 0.063 0.725 0.506 rg /F1 9.5 Tf 54 682 Td (PROFILE) Tj ET
+0.75 w 0.82 0.84 0.86 RG 54 676 m 558 676 l S
+BT 0.16 0.18 0.22 rg /F2 9 Tf 54 662 Td (Full-stack engineer with a systems bias. Comfortable owning a feature from schema design and API contract) Tj ET
+BT 0.16 0.18 0.22 rg /F2 9 Tf 54 650 Td (through the interface, benchmark and deployment. Interested in backend engineering, databases and) Tj ET
+BT 0.16 0.18 0.22 rg /F2 9 Tf 54 638 Td (distributed systems. Open to software engineering internships for Summer 2027.) Tj ET
+BT 0.063 0.725 0.506 rg /F1 9.5 Tf 54 616 Td (EDUCATION) Tj ET
+0.75 w 0.82 0.84 0.86 RG 54 610 m 558 610 l S
+BT 0.16 0.18 0.22 rg /F1 9.2 Tf 54 596 Td (National Institute of Technology    B.Tech, Computer Science & Engineering) Tj ET
+BT 0.35 0.38 0.43 rg /F2 8.6 Tf 54 584 Td (Class of 2027  ·  CGPA 8.9 / 10.0  ·  Coursework: Operating Systems, DBMS, Distributed Systems, Networks) Tj ET
+BT 0.063 0.725 0.506 rg /F1 9.5 Tf 54 562 Td (SELECTED EXPERIENCE) Tj ET
+0.75 w 0.82 0.84 0.86 RG 54 556 m 558 556 l S
+BT 0.16 0.18 0.22 rg /F1 9.2 Tf 54 542 Td (Technical Lead  Google Developer Club \(Campus chapter\)) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 530 Td (Ran a 12-week backend engineering track for 180+ students; nine capstones shipped. Started a fortnightly) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 519 Td (systems reading group covering databases and consensus.) Tj ET
+BT 0.16 0.18 0.22 rg /F1 9.2 Tf 54 503 Td (Full-stack Engineer  PlacementOS \(campus placement platform\)) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 491 Td (Built eligibility rules as versioned data, an outbox-based email worker and an audit-first admin console.) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 480 Td (PostgreSQL + Prisma system of record; p95 reads under 50 ms in local benchmarks.) Tj ET
+BT 0.063 0.725 0.506 rg /F1 9.5 Tf 54 458 Td (SELECTED PROJECTS) Tj ET
+0.75 w 0.82 0.84 0.86 RG 54 452 m 558 452 l S
+BT 0.16 0.18 0.22 rg /F1 9 Tf 54 438 Td (SplitLedger  double-entry expense ledger \(FastAPI, PostgreSQL, Redis, Next.js\)) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 427 Td (Balanced journal, idempotent retries, property tests asserting zero-sum balances.) Tj ET
+BT 0.16 0.18 0.22 rg /F1 9 Tf 54 412 Td (RaftKV  Raft-based key-value store \(Go, gRPC, Docker, Prometheus\)) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 401 Td (Leader election, log replication, WAL, snapshots and partition testing; linearizable reads.) Tj ET
+BT 0.16 0.18 0.22 rg /F1 9 Tf 54 386 Td (xv6 Priority Scheduler  MLFQ + aging in xv6-riscv \(C, RISC-V, QEMU\)) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 375 Td (Reduced p95 wait time by 31% on mixed workloads; verified with a reproducible benchmark harness.) Tj ET
+BT 0.063 0.725 0.506 rg /F1 9.5 Tf 54 353 Td (SKILLS) Tj ET
+0.75 w 0.82 0.84 0.86 RG 54 347 m 558 347 l S
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 333 Td (Languages: TypeScript, Python, Go, C, SQL, C++) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 321 Td (Frontend: React, Next.js, Tailwind CSS, GSAP   |   Backend: Node.js, FastAPI, PostgreSQL, Prisma, Redis) Tj ET
+BT 0.16 0.18 0.22 rg /F2 8.8 Tf 54 309 Td (Systems & tools: Linux, RISC-V, gRPC, Docker, Git, GitHub Actions, Prometheus) Tj ET
+BT 0.55 0.58 0.62 rg /F2 7.5 Tf 54 269 Td (Placeholder resume  replace public/resume.pdf with your real CV before publishing.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000326 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4143
+%%EOF
